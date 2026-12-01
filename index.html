@@ -1,5 +1,5 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>BLUEMATE 투자자 데모</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050F1A"><meta name="color-scheme" content="dark"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>html{box-sizing:border-box;-webkit-text-size-adjust:100%}body{margin:0;padding:0;background:#050F1A;color:#E7F1F4;-webkit-tap-highlight-color:transparent}img{max-width:100%}[hidden]{display:none!important}</style><script src="https://telegram.org/js/telegram-web-app.js"></script><script>try{if(!localStorage.getItem('bm_lang')){var tg=window.Telegram&&Telegram.WebApp,u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user,l=(u&&u.language_code)||navigator.language||'ko';localStorage.setItem('bm_lang',/^ko/i.test(l)?'ko':'en')}}catch(e){}</script></head><body>
+<title>BLUEMATE 투자자 데모</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 /* Layout: one centered column, three large demo cards in demo order, secondary documents below. Single deep-sea dark look by choice. */
@@ -23,6 +23,7 @@ a.doc{display:block;border:1px solid var(--line);border-radius:14px;padding:14px
 @media (max-width:520px){.docs{grid-template-columns:1fr}.go{display:none}a.demo{padding:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<style id="mobile">html,body{overscroll-behavior:none}body{padding-top:calc(40px + max(env(safe-area-inset-top,0px),var(--tg-safe-area-inset-top,0px))+var(--tg-content-safe-area-inset-top,0px))!important}</style>
 <main>
 <span class="tag">투자자용 샘플 데모</span>
 <h1>BLUEMATE ($BMATE)<br>세 가지 앱으로 보는 제품 구상</h1>
@@ -34,3 +35,90 @@ a.doc{display:block;border:1px solid var(--line);border-radius:14px;padding:14px
 <div class="docs"><a class="doc" href="https://claude.ai/artifact/82i99WBjdqPzBv2WUu9Wne" target="_blank" rel="noopener"><b>피치덱 (17장)</b><span>문제, 해법, 토크노믹스, IDO</span></a><a class="doc" href="https://claude.ai/artifact/FuXEBQrUhoFpmFux3yrPri" target="_blank" rel="noopener"><b>원페이지 요약</b><span>한 장으로 보는 투자 요청</span></a></div>
 <p class="foot">본 자료는 투자 권유가 아니며 수익을 보장하지 않습니다. 세 앱은 서로 데이터를 공유하지 않는 시연용 샘플입니다.</p>
 </main>
+<script id="i18n">(function(){
+var D={"BLUEMATE 투자자 데모": "BLUEMATE investor demo", "투자자용 샘플 데모": "Sample demo for investors", "세 가지 앱으로 보는 제품 구상": "The product concept in three apps", "모든 수치와 가격은 예시이며, 확정 전 제안안입니다. 아래 순서대로 보시면 흐름이 이어집니다.": "All figures and prices are samples and proposals pending confirmation. Open them in the order below to follow the flow.", "심해 이야기 · 블루메이트 빙고": "Deep-Sea Story · BLUEMATE Bingo", "텔레그램 미니앱. 심해어 NFT 5종을 인증하면 빙고가 열리고 포인트가 쌓입니다.": "A Telegram mini-app. Verify all 5 deep-sea fish NFTs to unlock bingo and collect points.", "먼저 NFT 탭의": "First, in the NFT tab, tap", "5종 즉시 인증": "Instant 5-species verify", "을 눌러 보세요": "", "열기": "Open", "지갑, 스왑, 금고, DAO 투표, NFT 거래, 메이트를 담은 유틸리티 앱.": "A utility app with wallet, swap, vault, DAO voting, NFT trading and Mates.", "NFT 탭에서 심해어를 $BMATE로 사고팔 수 있습니다": "In the NFT tab you can buy and sell deep-sea fish with $BMATE", "앱 전체를 관리하는 어드민 대시보드. 13개 섹션: 메이트·보상·유동성·토큰·콘텐츠·DAO·감사.": "The admin dashboard for the whole app. 13 sections: Mates, rewards, liquidity, token, content, DAO and audit.", "위쪽 권한 선택으로 슈퍼 관리자·운영·감사 화면을 바꿔 보세요": "Use the role selector at the top to switch between Super admin, Operations and Auditor views", "함께 보는 자료": "Related materials", "피치덱 (17장)": "Pitch deck (17 slides)", "문제, 해법, 토크노믹스, IDO": "Problem, solution, tokenomics, IDO", "원페이지 요약": "One-page summary", "한 장으로 보는 투자 요청": "The investment ask on one page", "본 자료는 투자 권유가 아니며 수익을 보장하지 않습니다. 세 앱은 서로 데이터를 공유하지 않는 시연용 샘플입니다.": "This material is not an investment solicitation and does not guarantee returns. The three apps are demo samples that do not share data with each other."},LANG_KEY='bm_lang',RE=/[가-힣]/;
+var keys=Object.keys(D).filter(function(k){return RE.test(k)}).sort(function(a,b){return b.length-a.length});
+var RULES=[[/(\d+)\s*개월/g,'$1 mo'],[/(\d+)\s*분 전/g,'$1 min ago'],[/(\d+)\s*석/g,'$1 seats'],[/(\d+)\s*명/g,'$1 people'],[/(\d+)\s*건/g,'$1']];
+var cache={},lang='ko',busy=false,orig=new WeakMap();
+function tr(s){
+  if(!RE.test(s))return s;
+  if(cache[s]!==undefined)return cache[s];
+  var t=s.trim(),lead=s.slice(0,s.indexOf(t)),trail=s.slice(lead.length+t.length),r;
+  if(D[t]!==undefined){r=lead+D[t]+trail}
+  else{
+    r=s;
+    for(var i=0;i<keys.length&&RE.test(r);i++){var k=keys[i];if(r.indexOf(k)>=0)r=r.split(k).join(D[k])}
+    if(RE.test(r)){RULES.forEach(function(x){r=r.replace(x[0],x[1])})}
+  }
+  cache[s]=r;return r;
+}
+var ATTR=['placeholder','title','aria-label','alt'];
+function doText(n){
+  var o=orig.has(n)?orig.get(n):n.nodeValue;
+  if(!orig.has(n)){if(!RE.test(o))return;orig.set(n,o)}
+  var v=lang==='en'?tr(o):o;
+  if(n.nodeValue!==v)n.nodeValue=v;
+}
+function doEl(e){
+  ATTR.forEach(function(a){
+    if(!e.hasAttribute||!e.hasAttribute(a))return;
+    var k='i18n_'+a,cur=e.getAttribute(a),o=e.getAttribute('data-'+k);
+    if(o===null){if(!RE.test(cur))return;o=cur;e.setAttribute('data-'+k,o)}
+    else if(lang==='en'&&cur!==tr(o)&&!RE.test(cur)){/* app changed it */}
+    var v=lang==='en'?tr(o):o;if(cur!==v)e.setAttribute(a,v);
+  });
+}
+function walk(root){
+  if(root.nodeType===3){doText(root);return}
+  if(root.nodeType!==1)return;
+  if(root.tagName==='SCRIPT'||root.tagName==='STYLE')return;
+  doEl(root);
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,null),n;
+  while((n=w.nextNode())){
+    if(n.nodeType===3){if(n.parentNode&&(n.parentNode.tagName==='SCRIPT'||n.parentNode.tagName==='STYLE'))continue;doText(n)}
+    else doEl(n);
+  }
+}
+function run(){busy=true;try{walk(document.body);var t=document.documentElement;t.lang=lang;
+  if(!run.t0)run.t0=document.title;document.title=lang==='en'?tr(run.t0):run.t0}finally{busy=false}}
+var mo=new MutationObserver(function(ms){
+  if(busy)return;busy=true;
+  try{ms.forEach(function(m){
+    if(m.type==='childList')m.addedNodes.forEach(function(n){walk(n)});
+    else if(m.type==='characterData'){orig.delete(m.target);doText(m.target)}
+    else if(m.type==='attributes'&&m.target.getAttribute){var e=m.target,a=m.attributeName;e.removeAttribute('data-i18n_'+a);doEl(e)}
+  })}finally{busy=false}
+});
+function setLang(l){
+  lang=l;try{localStorage.setItem(LANG_KEY,l)}catch(e){}
+  run();paint();
+  window.dispatchEvent(new CustomEvent('bm-lang',{detail:l}));
+}
+var btn;
+function paint(){if(!btn)return;btn.setAttribute('aria-pressed',lang==='en');btn.querySelector('[data-l=ko]').className=lang==='ko'?'on':'';btn.querySelector('[data-l=en]').className=lang==='en'?'on':''}
+function mk(){
+  var st=document.createElement('style');
+  st.textContent='.bmlang{position:fixed;z-index:9999;top:max(8px,env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));display:flex;border:1px solid var(--line,rgba(127,127,127,.4));border-radius:999px;background:var(--card,var(--bg,#0b1b2b));font:600 11px/1 system-ui,sans-serif;overflow:hidden;cursor:pointer;padding:0}.bmlang span{padding:6px 9px;color:var(--mute,#8aa);}.bmlang .on{background:var(--cyan,#4FD8EA);color:#04202c}.bmlang.stat{position:static}.bmlang:focus-visible{outline:2px solid var(--cyan,#4FD8EA);outline-offset:2px}';
+  document.head.appendChild(st);
+  btn=document.createElement('button');btn.type='button';btn.className='bmlang';btn.setAttribute('aria-label','Language / 언어');
+  btn.innerHTML='<span data-l="ko">KO</span><span data-l="en">EN</span>';
+  btn.addEventListener('click',function(){setLang(lang==='ko'?'en':'ko')});
+  var slot=document.querySelector('[data-lang-slot]');if(slot){btn.className='bmlang stat';slot.appendChild(btn)}else document.body.appendChild(btn);
+}
+function init(){
+  mk();
+  var saved=null;try{saved=localStorage.getItem(LANG_KEY)}catch(e){}
+  var h=(location.hash||'');if(/^#(en|ko)$/.test(h))saved=h.slice(1);
+  lang=saved==='en'?'en':'ko';
+  mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+  run();paint();
+}
+window.bmI18n={set:setLang,get:function(){return lang},t:function(s){return lang==='en'?tr(s):s}};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<script>(function(){var tg=window.Telegram&&Telegram.WebApp;if(!tg)return;try{tg.ready();tg.expand()}catch(e){}
+try{tg.setHeaderColor('#050F1A');tg.setBackgroundColor('#050F1A');if(tg.setBottomBarColor)tg.setBottomBarColor('#071B2D')}catch(e){}
+try{if(tg.disableVerticalSwipes)tg.disableVerticalSwipes()}catch(e){}
+document.documentElement.classList.add('tg')})();</script>
+</body></html>

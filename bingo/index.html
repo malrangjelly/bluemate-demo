@@ -1,5 +1,5 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050F1A"><meta name="color-scheme" content="dark"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>html{box-sizing:border-box;-webkit-text-size-adjust:100%}body{margin:0;padding:0;background:#050F1A;color:#E7F1F4;-webkit-tap-highlight-color:transparent}img{max-width:100%}[hidden]{display:none!important}</style><script src="https://telegram.org/js/telegram-web-app.js"></script><script>try{if(!localStorage.getItem('bm_lang')){var tg=window.Telegram&&Telegram.WebApp,u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user,l=(u&&u.language_code)||navigator.language||'ko';localStorage.setItem('bm_lang',/^ko/i.test(l)?'ko':'en')}}catch(e){}</script></head><body>
 <title>블루메이트 빙고</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 /* Layout: full-screen animated deep-sea canvas behind one centered arcade cabinet (3 rows x 4 cells), HUD above, tabs below. Deliberately single dark look. */
@@ -93,6 +93,11 @@ nav button svg{width:22px;height:22px}nav button[aria-selected="true"]{color:var
 @media (max-width:400px){.cab{padding:10px 8px 12px}.line{gap:6px;grid-template-columns:repeat(4,1fr)}.board{gap:6px}.office-btn{padding:7px 9px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
+<style id="mobile">
+html,body{overscroll-behavior:none}
+.app{min-height:100vh;min-height:100dvh;min-height:var(--tg-viewport-stable-height,100dvh)}
+.top{padding-top:calc(14px + max(env(safe-area-inset-top,0px),var(--tg-safe-area-inset-top,0px))+var(--tg-content-safe-area-inset-top,0px))!important}
+</style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="f-lurer" viewBox="0 0 64 64"><path d="M14 40 L3 30 L5 50Z" fill="#1E6A7E"/><ellipse cx="32" cy="40" rx="22" ry="15" fill="#2A8CA3"/><path d="M42 27 C46 14 40 8 30 10" fill="none" stroke="#9FB6C3" stroke-width="2.4"/><circle cx="30" cy="10" r="5" fill="#F4B942"/><circle cx="30" cy="10" r="8" fill="#F4B942" opacity=".3"/><circle cx="47" cy="37" r="3.4" fill="#fff"/><circle cx="48" cy="37" r="1.5" fill="#06131F"/><path d="M44 47 l3 -5 l3 5 l3 -5" fill="none" stroke="#fff" stroke-width="1.6"/></symbol>
@@ -111,6 +116,7 @@ nav button svg{width:22px;height:22px}nav button[aria-selected="true"]{color:var
 </aside>
 
 <div class="app" id="app">
+<div data-lang-slot style="display:flex;justify-content:flex-end;padding:2px 14px 0"></div>
 <header class="top">
 <div class="avatar"><svg width="28" height="28"><use href="#f-lurer"/></svg></div>
 <div class="who"><b>Mate_0427 <span class="sample">샘플</span></b><span class="s" id="roleLine">초롱아귀(포스라) 입문 SBT</span></div>
@@ -855,3 +861,90 @@ window.addEventListener('resize',resize);
 buildGrid();refreshAll();initSea();
 })();
 </script>
+<script id="i18n">(function(){
+var D={"$BMATE (샘플)": " $BMATE (sample)", "$BMATE 잔고": "$BMATE balance", "(나)": "(you)", "(제안).": " (proposed).", "/ 5 인증": " / 5 verified", "/ 5종": " / 5 fish", "/5 인증": "/5 verified", "/5종 인증": "/5 fish verified", "/5종 인증 · 남은": "/5 fish verified · remaining ", "12칸 모두 일치 (올클리어)": "All 12 cells match (all clear)", "12칸이 모두 같은 심해어입니다. 기본 단위의": "All 12 cells show the same deep-sea fish. Base unit × ", "3% 리워드 누적": "Accumulated 3% reward", "5종 시리즈를 완성하면 추천 볼륨에서 일어난 NFT 판매의 3%를 리워드로 받습니다.": "Complete the 5-fish series to receive 3% of the NFT sales made from your referral volume as a reward.", "5종 인증 시 개방 (": "Unlocks when 5 fish are verified (", "5종 인증 시 활성": "Active when 5 fish are verified", "5종 즉시 인증": "Instantly verify 5 fish", "5종 즉시 인증 · 블루메이트 빙고 개방": "5 fish instantly verified · BLUEMATE Bingo unlocked", "5종을 모두 인증하면 빙고가 열립니다": "Verify all 5 fish to unlock bingo", "AMA·추첨 이벤트 1회 참가 (제안 가격)": "1 entry to an AMA/raffle event (proposed price)", "BINGO 올클리어": "BINGO all clear", "BLUEMATE에서 NFT 거래하기": "Trade NFTs on BLUEMATE", "DOUBLE BINGO · 가로와 세로를 함께 맞췄습니다 ×2": "DOUBLE BINGO · Row and column matched together ×2", "Mate_0427 (나)": "Mate_0427 (you)", "Mate_0427의 사무실": "Mate_0427's Office", "My Office 열기": "Open My Office", "My Office에서 TON Connect로 지갑을 먼저 연결하세요": "Connect your wallet with TON Connect in My Office first", "My Office에서 지갑 연결과 친구 초대": "Connect a wallet and invite friends in My Office", "NFT 5종 인증 후 개방": "Unlocks after 5 fish NFTs are verified", "NFT 거래하기": "Trade NFTs", "NFT 인증하기": "Verify NFT", "NFT 인증하러 가기": "Go verify NFTs", "NFT 홀더": "NFT holder", "NFT 홀더 사무실": "NFT holder office", "NFT가 지갑에 없습니다. BLUEMATE에서 구매하세요": " NFT is not in your wallet. Buy it on BLUEMATE", "NFT는 BLUEMATE에서 $BMATE로 거래. 포인트는 상점에서만 사용": "NFTs trade on BLUEMATE for $BMATE. Points are used only in the shop", "NFT는 TON 기반 NFT 마켓(BLUEMATE)에서 $BMATE로 사고팔 수 있습니다. 실제 출시에서는 별도 링크가 아니라 같은 미니앱 안의 탭으로 연결합니다(텔레그램 약관 7.4항 대응). 게임을 하지 않아도 NFT를 거래해 자산을 회수할 수 있고, 판매하면 인증은 해제됩니다.": "NFTs can be bought and sold for $BMATE on the TON-based NFT market (BLUEMATE). In the actual launch, it will be linked as a tab inside the same mini app rather than as a separate link (in line with Telegram Terms section 7.4). You can trade NFTs to recover your assets even without playing the game, and selling an NFT removes its verification.", "PLAY · 에너지 -12": "PLAY · energy -12", "Stars 결제는 텔레그램 앱 안에서만 열립니다 (샘플). 가격은 제안입니다": "Stars payment opens only inside the Telegram app (sample). Prices are proposals", "TON Connect로 지갑 연결": "Connect wallet with TON Connect", "TON Connect로 지갑(예: Tonkeeper)을 연결하면 보유한 심해어 NFT를 인증하고, 추천 리워드를 정산받을 수 있습니다.": "Connect a wallet (e.g., Tonkeeper) with TON Connect to verify the deep-sea fish NFTs you hold and have referral rewards settled.", "TON 지갑 (TON Connect)": "TON wallet (TON Connect) ", "TON 지갑이 연결되었습니다 (샘플)": "TON wallet connected (sample)", "USDT 잔고": "USDT balance", "pt 민팅": " pt mint", "· 5종 인증 시 3% 리워드가 활성화됩니다": " · 3% reward activates when 5 fish are verified", "· 가로": " · Rows ", "· 남은 수량": " · Remaining ", "· 더블 ×2": " · Double ×2", "· 리워드 +$": " · Reward +$", "· 블루메이트 빙고 개방": " · BLUEMATE Bingo unlocked", "가로 4칸 (행)": "4 across (row)", "가로 4칸 또는 세로 3칸이 같은 어종이면 포인트 적립": "Points are credited when 4 across or 3 down are the same fish type", "가로·세로 동시 완성": "Row and column completed together", "가로와 세로를 함께 맞추면 ×2, 12칸이 모두 같으면 1,000배": "Matching a row and a column together gives ×2; all 12 cells the same gives 1,000×", "같은 심해어로 가로 4칸 또는 세로 3칸을 맞추면 포인트가 적립됩니다.": "Match 4 across or 3 down with the same deep-sea fish to have points credited.", "개": "items", "개방 · 12칸": "Unlocked · 12 cells", "거래 허용 모드: 법률 검토 전에는 켜지 않는 것을 권합니다": "Trading-allowed mode: we recommend not turning it on before legal review", "검증 전략 1개 30일 열람 (제안 가격)": "View 1 verified strategy for 30 days (proposed price)", "고정 가격": "fixed price", "교환권": "Vouchers", "구매 완료 · 사용처 연동은 Phase 03 (샘플)": " Purchased · usage integration comes in Phase 03 (sample)", "굴바 · 마케팅 셀러 자격": "Gulba · marketing seller eligibility", "내 사무실 혜택": "My Office perks", "내 초대 링크": "My invite link", "도감 거래 허용 보기": "View collection trading-allowed mode", "도감 에디션": " collection edition", "도감 에디션을 민팅했습니다 (샘플)": " collection edition minted (sample)", "랭킹": "Ranking", "를 지갑으로 정산했습니다 (샘플)": " settled to your wallet (sample)", "리워드 $": "Reward $", "리워드 정산": "Settle rewards", "링크를 복사했습니다": "Link copied", "링크를 선택했습니다": "Link selected", "마귀상어": "Goblin Shark", "마켓 거래 허용 모드(시연)": "enabled for market trading (demo)", "마켓에 올리기": "List on market", "먼저 5종 즉시 인증을 눌러 빙고를 여세요": "Tap 'Instantly verify 5 fish' first to unlock bingo", "메뉴": "Menu", "메이트 예약권": "Mate reservation voucher", "명 · 다음 구간까지": "· Next tier in ", "모든 도감 NFT는": "All collection NFTs have a ", "몰루 · 투자 인증": "Molu · investment verification", "미인증": "Unverified", "민팅 중…": "Minting…", "바닥가": "Floor price ", "배, +": ", +", "배럴아이": "Barreleye", "보상은 1·2레벨의 실제 결제에서만 지급되고, 인원수로는 오르지 않습니다. 구간은 매월 초기화됩니다.": "Rewards are granted only from actual payments by level 1 and 2 referrals, and do not increase with headcount. Tiers reset monthly.", "보유": "Owned ", "보유 포인트": "Your points", "복사": "Copy", "블랙 스왈로어": "Black Swallower", "블롭피쉬": "Blobfish", "블루메이트 빙고": "BLUEMATE Bingo", "비트라 · DAO 검증·투표 자격": "Bitra · DAO verification and voting eligibility", "빙고": "Bingo", "빙고 개방 · 12칸": "Bingo unlocked · 12 cells", "상점": "Shop", "상점 보관함": "Shop inventory", "샘플": "Sample", "세로 3칸 (열)": "3 down (column)", "수송선 보급 +": "Transport ship supplies +", "수송선 호출": "Call transport ship", "수송선이 보급품을 싣고 다가옵니다": "The transport ship is approaching with supplies", "수송선이 이미 항해 중입니다": "The transport ship is already under way", "수집 전용(거래 불가)으로 돌아왔습니다": "Switched back to collection-only (no trading)", "수집 전용이며 거래할 수 없습니다": "collection-only and cannot be traded", "시연 도구": "Demo tools ", "시연용 포인트 +3,000": "Demo points +3,000", "심해 도감 · 수집 NFT": "Deep-sea collection · collectible NFTs", "심해 도감 수집": "Deep-sea collection", "심해 이야기": "Deep-Sea Story", "심해어 5종 NFT 인증": "Verify 5 deep-sea fish NFTs", "심해어 5종 NFT 인증 시 개방": "Unlocks when 5 deep-sea fish NFTs are verified", "심해어 5종 NFT를 지갑에서 인증하면 빙고판(가로 4 × 세로 3)이 열립니다": "Verify 5 deep-sea fish NFTs in your wallet to unlock the bingo board (4 across × 3 down)", "약 1/": "About 1/", "어종": "Fish type", "에너지": "Energy", "에너지가 부족합니다. My Office의 친구 초대로 충전하세요.": "Not enough energy. Recharge by inviting friends in My Office.", "역할 기능(추천·메이트 개설)은 없습니다.": " They have no role functions (referrals, creating Mates).", "연결 전": "Not connected", "연결 중": "Connecting", "연결 해제": "Disconnect", "연결됨": "Connected", "올클리어 · 12칸 모두 일치 · ×": "All clear · all 12 cells match · ×", "올클리어 연출": "All-clear effect", "이번 주 지급 상위 랭킹": "Top ranking by points granted this week ", "이번 판": "This round ", "이번 판은 적립이 없습니다. 다시 도전하세요.": "No points earned this round. Try again.", "이벤트 참여권": "Event entry pass", "인증 완료": "Verified", "인증 완료 ·": " verified · ", "인증 해제": "Unverify", "인증 해제 (금융앱에서 판매한 것으로 가정). 빙고는 5종 인증 시에만 열립니다": " verification removed (assuming it was sold in a financial app). Bingo opens only when 5 fish are verified", "입니다.": ".", "입니다. 뽑기나 확률이 없고 고른 그대로 민팅됩니다. 포인트로 민팅한 NFT는": ". There are no draws or odds; you get exactly what you pick. NFTs minted with points are ", "잠김": "Locked", "전략 구매권": "Strategy pass", "제국 완성자 · NFT 5종 인증": "Empire completer · 5 NFTs verified", "제국 위원회 사무실": "Empire Council office", "제안": "Proposed", "종": " fish", "주소": "Address", "줄": " matched", "줄 · 세로": " matched · Columns ", "줄당 완성 확률 (행 · 열)": "Chance per line (row · column)", "지갑 서명 요청 중…": "Requesting wallet signature…", "지갑 속 심해어 NFT": "Deep-sea fish NFTs in wallet", "지갑 연결": "Connect wallet", "지갑 연결을 해제했습니다": "Wallet disconnected", "지갑 인증": "Verify wallet", "지갑에 5종 입고": "Add 5 fish to wallet", "지갑에 5종 입고 (금융앱에서 구매했다고 가정). 지갑 인증을 눌러 주세요": "5 fish added to wallet (assuming purchase in a financial app). Tap Verify wallet", "지갑을 먼저 연결하세요": "Connect your wallet first", "지급 비율 공개 (현재 등급 기준)": "Point award rates, disclosed (current tier)", "초기 상태로 되돌렸습니다": "Reset to initial state", "초기화": "Reset", "초대 링크": "Invite link", "초롱아귀": "Anglerfish", "초롱아귀 기본 사무실": "Anglerfish basic office", "초롱아귀(포스라) 입문 SBT": "Anglerfish (Posra) starter SBT", "최고 구간": "Top tier", "최근 지급 내역 (온체인 기록 예시)": "Recent payout history (example on-chain records)", "추천 3% 리워드": "3% referral reward", "추천 NFT 판매 $": "Referred NFT sale $", "추천 NFT 판매 3%": "Referred NFT sales 3%", "추천 NFT 판매 발생": "Referred NFT sale made", "추천 NFT 판매 볼륨": "Referred NFT sales volume", "추천 볼륨 NFT 판매 리워드": "Referral volume NFT sales reward ", "추천 볼륨 구간": "Referral volume tiers ", "추천 친구": "Referred friends ", "친구 참여 시뮬레이션": "Simulate friend joining", "친구 초대": "Invite friends", "친구가 참여할 때마다 에너지 +20이 충전됩니다.": "Each time a friend joins, energy +20 is recharged.", "친구가 참여했습니다. 에너지 +20": "A friend joined. Energy +20", "투자자용 샘플 데모": "Sample demo for investors", "트레이더스 메이트 룸 1회 예약 (제안 가격)": "1 reservation in the Traders Mate room (proposed price)", "포스라 · 창작·호스팅 자격": "Posra · creation and hosting eligibility", "포인트": " points", "포인트 +3,000": "Points +3,000", "포인트 지급 (샘플)": " points granted (sample)", "포인트가 부족합니다": "Not enough points", "포인트가 적립됩니다. (샘플)": " points credited. (sample)", "포인트는 $BMATE로 전환되지 않습니다(보상은 검증된 활동 점수로만). 상점에서만 사용합니다.": "Points are not converted to $BMATE (rewards come only from verified activity scores). They are used only in the shop.", "포인트는 상점에서만 쓰며 현금이나 $BMATE로 바꿀 수 없습니다.": "Points are used only in the shop and cannot be exchanged for cash or $BMATE.", "프랍 교환권": "Prop firm voucher", "프랍 평가 계정 할인 교환 (제안 가격)": "Redeem for a discount on a prop evaluation account (proposed price)", "프로텐스 · 개발 기여 자격": "Protens · development contribution eligibility", "합계 ×2": "Total ×2", "현재": "Currently ", "확인": "OK", "활성": "Active", "초": "A", "배": "B", "블": "B", "마": "G"},LANG_KEY='bm_lang',RE=/[가-힣]/;
+var keys=Object.keys(D).filter(function(k){return RE.test(k)}).sort(function(a,b){return b.length-a.length});
+var RULES=[[/(\d+)\s*개월/g,'$1 mo'],[/(\d+)\s*분 전/g,'$1 min ago'],[/(\d+)\s*석/g,'$1 seats'],[/(\d+)\s*명/g,'$1 people'],[/(\d+)\s*건/g,'$1']];
+var cache={},lang='ko',busy=false,orig=new WeakMap();
+function tr(s){
+  if(!RE.test(s))return s;
+  if(cache[s]!==undefined)return cache[s];
+  var t=s.trim(),lead=s.slice(0,s.indexOf(t)),trail=s.slice(lead.length+t.length),r;
+  if(D[t]!==undefined){r=lead+D[t]+trail}
+  else{
+    r=s;
+    for(var i=0;i<keys.length&&RE.test(r);i++){var k=keys[i];if(r.indexOf(k)>=0)r=r.split(k).join(D[k])}
+    if(RE.test(r)){RULES.forEach(function(x){r=r.replace(x[0],x[1])})}
+  }
+  cache[s]=r;return r;
+}
+var ATTR=['placeholder','title','aria-label','alt'];
+function doText(n){
+  var o=orig.has(n)?orig.get(n):n.nodeValue;
+  if(!orig.has(n)){if(!RE.test(o))return;orig.set(n,o)}
+  var v=lang==='en'?tr(o):o;
+  if(n.nodeValue!==v)n.nodeValue=v;
+}
+function doEl(e){
+  ATTR.forEach(function(a){
+    if(!e.hasAttribute||!e.hasAttribute(a))return;
+    var k='i18n_'+a,cur=e.getAttribute(a),o=e.getAttribute('data-'+k);
+    if(o===null){if(!RE.test(cur))return;o=cur;e.setAttribute('data-'+k,o)}
+    else if(lang==='en'&&cur!==tr(o)&&!RE.test(cur)){/* app changed it */}
+    var v=lang==='en'?tr(o):o;if(cur!==v)e.setAttribute(a,v);
+  });
+}
+function walk(root){
+  if(root.nodeType===3){doText(root);return}
+  if(root.nodeType!==1)return;
+  if(root.tagName==='SCRIPT'||root.tagName==='STYLE')return;
+  doEl(root);
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,null),n;
+  while((n=w.nextNode())){
+    if(n.nodeType===3){if(n.parentNode&&(n.parentNode.tagName==='SCRIPT'||n.parentNode.tagName==='STYLE'))continue;doText(n)}
+    else doEl(n);
+  }
+}
+function run(){busy=true;try{walk(document.body);var t=document.documentElement;t.lang=lang;
+  if(!run.t0)run.t0=document.title;document.title=lang==='en'?tr(run.t0):run.t0}finally{busy=false}}
+var mo=new MutationObserver(function(ms){
+  if(busy)return;busy=true;
+  try{ms.forEach(function(m){
+    if(m.type==='childList')m.addedNodes.forEach(function(n){walk(n)});
+    else if(m.type==='characterData'){orig.delete(m.target);doText(m.target)}
+    else if(m.type==='attributes'&&m.target.getAttribute){var e=m.target,a=m.attributeName;e.removeAttribute('data-i18n_'+a);doEl(e)}
+  })}finally{busy=false}
+});
+function setLang(l){
+  lang=l;try{localStorage.setItem(LANG_KEY,l)}catch(e){}
+  run();paint();
+  window.dispatchEvent(new CustomEvent('bm-lang',{detail:l}));
+}
+var btn;
+function paint(){if(!btn)return;btn.setAttribute('aria-pressed',lang==='en');btn.querySelector('[data-l=ko]').className=lang==='ko'?'on':'';btn.querySelector('[data-l=en]').className=lang==='en'?'on':''}
+function mk(){
+  var st=document.createElement('style');
+  st.textContent='.bmlang{position:fixed;z-index:9999;top:max(8px,env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));display:flex;border:1px solid var(--line,rgba(127,127,127,.4));border-radius:999px;background:var(--card,var(--bg,#0b1b2b));font:600 11px/1 system-ui,sans-serif;overflow:hidden;cursor:pointer;padding:0}.bmlang span{padding:6px 9px;color:var(--mute,#8aa);}.bmlang .on{background:var(--cyan,#4FD8EA);color:#04202c}.bmlang.stat{position:static}.bmlang:focus-visible{outline:2px solid var(--cyan,#4FD8EA);outline-offset:2px}';
+  document.head.appendChild(st);
+  btn=document.createElement('button');btn.type='button';btn.className='bmlang';btn.setAttribute('aria-label','Language / 언어');
+  btn.innerHTML='<span data-l="ko">KO</span><span data-l="en">EN</span>';
+  btn.addEventListener('click',function(){setLang(lang==='ko'?'en':'ko')});
+  var slot=document.querySelector('[data-lang-slot]');if(slot){btn.className='bmlang stat';slot.appendChild(btn)}else document.body.appendChild(btn);
+}
+function init(){
+  mk();
+  var saved=null;try{saved=localStorage.getItem(LANG_KEY)}catch(e){}
+  var h=(location.hash||'');if(/^#(en|ko)$/.test(h))saved=h.slice(1);
+  lang=saved==='en'?'en':'ko';
+  mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+  run();paint();
+}
+window.bmI18n={set:setLang,get:function(){return lang},t:function(s){return lang==='en'?tr(s):s}};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<script>(function(){var tg=window.Telegram&&Telegram.WebApp;if(!tg)return;try{tg.ready();tg.expand()}catch(e){}
+try{tg.setHeaderColor('#050F1A');tg.setBackgroundColor('#050F1A');if(tg.setBottomBarColor)tg.setBottomBarColor('#071B2D')}catch(e){}
+try{if(tg.disableVerticalSwipes)tg.disableVerticalSwipes()}catch(e){}
+document.documentElement.classList.add('tg')})();</script>
+</body></html>

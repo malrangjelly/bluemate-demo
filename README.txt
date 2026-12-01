@@ -1,10 +1,11 @@
-BLUEMATE demo site (static files, no server code)
+BLUEMATE demo site (static files, no server code) - mobile / Telegram Mini App ready
 
-index.html          demo hub
-bingo/index.html    블루메이트 빙고 (Telegram mini-app sample)
-finance/index.html  BLUEMATE (utility app sample)
-studio/index.html   Mate Studio (host web console sample)
+/               demo hub
+/bingo/         BLUEMATE Bingo   -> use as the Telegram Mini App (BotFather: Main App URL)
+/finance/       BLUEMATE app     -> Telegram bot menu button URL
+/studio/        BLUEMATE Studio  -> admin console (desktop first, responsive)
 
-Deploy: upload this folder to any static host (Cloudflare Pages, Netlify, Vercel),
-then attach your domain in the host's dashboard.
-Suggested: demo.<domain> = hub, or <domain>/bingo, /finance, /studio.
+Each page: viewport meta + safe-area insets, full-height layout, Telegram WebApp SDK
+(ready, expand, header/background colour, vertical-swipe lock), KO/EN toggle
+(default follows Telegram or browser language).
+Deploy: upload this folder to Vercel / Netlify / Cloudflare Pages.
