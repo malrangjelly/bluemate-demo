@@ -504,14 +504,14 @@ function walk(root){
   }
 }
 function run(){busy=true;try{walk(document.body);var t=document.documentElement;t.lang=lang;
-  if(!run.t0)run.t0=document.title;document.title=lang==='en'?tr(run.t0):run.t0}finally{busy=false}}
-var mo=new MutationObserver(function(ms){
+  if(!run.t0)run.t0=document.title;document.title=lang==='en'?tr(run.t0):run.t0}finally{try{mo.takeRecords()}catch(e){}busy=false}}
+var mo;mo=new MutationObserver(function(ms){
   if(busy)return;busy=true;
   try{ms.forEach(function(m){
     if(m.type==='childList')m.addedNodes.forEach(function(n){walk(n)});
     else if(m.type==='characterData'){orig.delete(m.target);doText(m.target)}
     else if(m.type==='attributes'&&m.target.getAttribute){var e=m.target,a=m.attributeName;e.removeAttribute('data-i18n_'+a);doEl(e)}
-  })}finally{busy=false}
+  })}finally{try{mo.takeRecords()}catch(e){}busy=false}
 });
 function setLang(l){
   lang=l;try{localStorage.setItem(LANG_KEY,l)}catch(e){}
