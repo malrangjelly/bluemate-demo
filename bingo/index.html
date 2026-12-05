@@ -956,7 +956,7 @@ try{if(localStorage.getItem(KEY)==='off')on=false}catch(e){}
 var ICON_ON='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>';
 var ICON_OFF='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M3 3l18 18"/></svg>';
 function paint(){if(btn){btn.setAttribute('aria-pressed',on?'true':'false');btn.innerHTML=on?ICON_ON:ICON_OFF;btn.style.opacity=on?'1':'.6'}
- if(card)card.style.display=on?'block':'none'}
+ if(msg&&!on)msg.style.display='none'}
 function loadApi(){
  if(loading||!on)return;loading=true;
  window.onYouTubeIframeAPIReady=function(){
@@ -971,12 +971,12 @@ function stop(){try{if(ready)player.pauseVideo()}catch(e){}}
 function toggle(){on=!on;try{localStorage.setItem(KEY,on?'on':'off')}catch(e){}paint();if(on)start();else stop()}
 function mk(){
  var css=document.createElement('style');
- css.textContent='#bmCard{position:fixed;left:8px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:40;width:208px;border:1px solid var(--line,#1D4260);border-radius:12px;background:var(--panel,#0B2236);overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.45)}#bmCard .cap{display:flex;justify-content:space-between;align-items:center;font:600 11px/1 system-ui,sans-serif;color:var(--mute,#9FB6C3);padding:6px 8px}#bmCard .cap button{background:none;border:0;color:var(--mute,#9FB6C3);font-size:14px;cursor:pointer;padding:0 2px}#bmYt{display:block;width:208px;height:117px}#bmMsg{display:none;font:12px/1.4 system-ui,sans-serif;color:var(--fg,#E7F1F4);padding:8px}';
+ css.textContent='#bmCard{position:fixed;left:0;bottom:0;width:208px;height:117px;opacity:.01;pointer-events:none;z-index:-1;overflow:hidden}#bmYt{display:block;width:208px;height:117px}#bmMsg{display:none;position:fixed;left:8px;right:8px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:40;border:1px solid var(--line,#1D4260);border-radius:12px;background:var(--panel,#0B2236);font:12px/1.4 system-ui,sans-serif;color:var(--fg,#E7F1F4);padding:10px 12px}';
  document.head.appendChild(css);
  card=document.createElement('div');card.id='bmCard';
- card.innerHTML='<div class="cap"><span>BGM · 꿈꾸던 어른이 되었나요?</span><button type="button" aria-label="Close">×</button></div><div id="bmYt"></div><div id="bmMsg"></div>';
- document.body.appendChild(card);msg=card.querySelector('#bmMsg');
- card.querySelector('button').addEventListener('click',function(){if(on)toggle()});
+ card.innerHTML='<div id="bmYt"></div>';
+ document.body.appendChild(card);
+ msg=document.createElement('div');msg.id='bmMsg';document.body.appendChild(msg);
  btn=document.createElement('button');btn.type='button';btn.id='bmSound';btn.setAttribute('aria-label','BGM');
  btn.style.cssText='width:30px;height:26px;margin-right:8px;border:1px solid var(--line,#1D4260);border-radius:999px;background:var(--panel,#0B2236);color:var(--cyan,#4FD8EA);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0';
  btn.addEventListener('click',function(e){e.stopPropagation();toggle()});
