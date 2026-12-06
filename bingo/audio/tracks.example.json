@@ -1,0 +1,19 @@
+{
+ "tracks": [
+  {
+   "genre": "발라드 팝",
+   "title": "예시 곡 1",
+   "file": "ballad/01.mp3"
+  },
+  {
+   "genre": "트로트",
+   "title": "예시 곡 2",
+   "file": "trot/01.mp3"
+  },
+  {
+   "genre": "ASMR",
+   "title": "예시 곡 3",
+   "file": "asmr/01.mp3"
+  }
+ ]
+}
