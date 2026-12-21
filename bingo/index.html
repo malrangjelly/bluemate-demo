@@ -1,4 +1,5 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050F1A"><meta name="color-scheme" content="dark"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>html{box-sizing:border-box;-webkit-text-size-adjust:100%}body{margin:0;padding:0;background:#050F1A;color:#E7F1F4;-webkit-tap-highlight-color:transparent}img{max-width:100%}[hidden]{display:none!important}</style><script src="https://telegram.org/js/telegram-web-app.js"></script><script>try{if(!localStorage.getItem('bm_lang')){var tg=window.Telegram&&Telegram.WebApp,u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user,l=(u&&u.language_code)||navigator.language||'ko';localStorage.setItem('bm_lang',/^ko/i.test(l)?'ko':'en')}}catch(e){}</script><style>.trk{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.trk .nm{flex:1;min-width:0}.trk .nm b{display:block;font-size:13.5px}.trk .nm span{font-size:12px;color:var(--mute)}.trk .btn{padding:6px 10px;font-size:12px}.trk.off{opacity:.45}.tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}.tiers div{background:var(--ink);border-radius:10px;padding:6px 6px;font-size:11px;color:var(--mute);text-align:center}.tiers b{display:block;color:var(--fg);font-size:13px}.sbar{height:8px;border-radius:6px;background:var(--ink);overflow:hidden;margin:4px 0 8px}.sbar i{display:block;height:100%;background:var(--amber)}</style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050F1A"><meta name="color-scheme" content="dark"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>html{box-sizing:border-box;-webkit-text-size-adjust:100%}body{margin:0;padding:0;background:#050F1A;color:#E7F1F4;-webkit-tap-highlight-color:transparent}img{max-width:100%}[hidden]{display:none!important}</style><script src="https://telegram.org/js/telegram-web-app.js"></script><script>try{if(!localStorage.getItem('bm_lang')){var tg=window.Telegram&&Telegram.WebApp,u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user,l=(u&&u.language_code)||navigator.language||'ko';localStorage.setItem('bm_lang',/^ko/i.test(l)?'ko':'en')}}catch(e){}</script><style>.trk{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.trk .nm{flex:1;min-width:0}.trk .nm b{display:block;font-size:13.5px}.trk .nm span{font-size:12px;color:var(--mute)}.trk .btn{padding:6px 10px;font-size:12px}.trk.off{opacity:.45}.tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}.tiers div{background:var(--ink);border-radius:10px;padding:6px 6px;font-size:11px;color:var(--mute);text-align:center}.tiers b{display:block;color:var(--fg);font-size:13px}.sbar{height:8px;border-radius:6px;background:var(--ink);overflow:hidden;margin:4px 0 8px}.sbar i{display:block;height:100%;background:var(--amber)}</style>
 </head><body>
 <title>아쿠아 이야기</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
@@ -118,6 +119,7 @@ html,body{overscroll-behavior:none}
 </aside>
 
 <div class="app" id="app">
+<div style="position:absolute;top:2px;left:14px;font-size:10px;opacity:.55;z-index:5">v11.4</div>
 <div data-lang-slot style="display:flex;justify-content:flex-end;padding:2px 14px 0"></div>
 <header class="top">
 <div class="avatar"><svg width="28" height="28"><use href="#f-lurer"/></svg></div>
@@ -154,7 +156,7 @@ html,body{overscroll-behavior:none}
 
 <section class="screen" id="s-nft" hidden>
 <div class="sec"><span>보유 종 인증 · 혜택</span><span class="sample" id="nftProg"></span></div>
-<div class="card"><h3>보유 종 · 혜택 <span style="font-size:10px;color:var(--mute);font-weight:400">v11.3</span></h3><p style="color:var(--mute);font-size:13px;margin:6px 0 10px">수송선에서 받은 종과 조수 발행으로 산 NFT가 여기에 나타납니다. 지갑에 NFT가 있다면 인증할 수 있습니다.</p><button class="btn" id="goOffice2">지갑 연결</button></div>
+<div class="card"><h3>보유 종 · 혜택 <span style="font-size:10px;color:var(--mute);font-weight:400">v11.4</span></h3><p style="color:var(--mute);font-size:13px;margin:6px 0 10px">수송선에서 받은 종과 조수 발행으로 산 NFT가 여기에 나타납니다. 지갑에 NFT가 있다면 인증할 수 있습니다.</p><button class="btn" id="goOffice2">지갑 연결</button></div>
 <div id="nftList"></div>
 <div class="card" style="display:none"><h3>시연 도구 <span class="sample">샘플</span></h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="demoWallet">지갑에 5종 입고</button><button class="btn ghost" id="demoAll">5종 즉시 인증</button><button class="btn ghost" id="demoFull">올클리어 연출</button><button class="btn ghost" id="demoPts">포인트 +3,000</button><button class="btn ghost" id="demoShip">수송선 호출</button><button class="btn ghost" id="demoTrd">도감 거래 허용 보기</button><button class="btn ghost" id="demoBm">$BMATE +50,000</button><button class="btn ghost" id="demoResv">예약 +1,000</button><button class="btn ghost" id="demoAct">활동 점수 +20</button><button class="btn ghost" id="demoS3">수송선 3연속</button><button class="btn ghost" id="demoS4">수송선 4연속</button><button class="btn ghost" id="demoReset">초기화</button></div></div>
 </section>
@@ -954,7 +956,7 @@ function tab(t){
  ['home','rank','nft','adv','office'].forEach(function(k){$('s-'+k).hidden=k!==t});
  document.querySelectorAll('nav button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});
  if(t==='nft')renderNft();if(t==='adv')renderAdv();if(t==='rank')renderRank();if(t==='office'){renderOffice();renderMusic()}
- window.scrollTo(0,0);
+ var rs=function(){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;var sc=document.scrollingElement;if(sc)sc.scrollTop=0};rs();requestAnimationFrame(rs);setTimeout(rs,120);
 }
 function nm(id){return FISH.filter(function(x){return x.id===id})[0].name}
 function verify(id){
