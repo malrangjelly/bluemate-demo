@@ -142,6 +142,7 @@ html,body{overscroll-behavior:none}
 <div class="card"><table id="odds"></table><div class="row2" style="margin-top:6px"><span>줄당 완성 확률 (행 · 열)</span><b id="hit"></b></div><div class="row2"><span>가로·세로 동시 완성</span><b>합계 ×2</b></div><div class="row2"><span>12칸 모두 일치 (올클리어)</span><b>×1,000 = +10,000 pt · <span id="full"></span></b></div></div>
 <div class="sec"><span>수송선 잭팟 (활동 가중)</span><span class="sample">제안</span></div>
 <div class="card" id="jpCard"></div>
+<button class="btn fill" id="goAdv" style="width:100%;margin-top:12px;padding:14px">광고주 포인트샵 · 순위 보기</button>
 </section>
 
 <section class="screen" id="s-rank" hidden>
@@ -153,13 +154,15 @@ html,body{overscroll-behavior:none}
 
 <section class="screen" id="s-nft" hidden>
 <div class="sec"><span>보유 종 인증 · 혜택</span><span class="sample" id="nftProg"></span></div>
-<div class="card"><h3>보유 종 · 혜택 <span style="font-size:10px;color:var(--mute);font-weight:400">v11.2</span></h3><p style="color:var(--mute);font-size:13px;margin:6px 0 10px">수송선에서 받은 종과 조수 발행으로 산 NFT가 여기에 나타납니다. 지갑에 NFT가 있다면 인증할 수 있습니다.</p><button class="btn" id="goOffice2">지갑 연결</button></div>
+<div class="card"><h3>보유 종 · 혜택 <span style="font-size:10px;color:var(--mute);font-weight:400">v11.3</span></h3><p style="color:var(--mute);font-size:13px;margin:6px 0 10px">수송선에서 받은 종과 조수 발행으로 산 NFT가 여기에 나타납니다. 지갑에 NFT가 있다면 인증할 수 있습니다.</p><button class="btn" id="goOffice2">지갑 연결</button></div>
 <div id="nftList"></div>
 <div class="card" style="display:none"><h3>시연 도구 <span class="sample">샘플</span></h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="demoWallet">지갑에 5종 입고</button><button class="btn ghost" id="demoAll">5종 즉시 인증</button><button class="btn ghost" id="demoFull">올클리어 연출</button><button class="btn ghost" id="demoPts">포인트 +3,000</button><button class="btn ghost" id="demoShip">수송선 호출</button><button class="btn ghost" id="demoTrd">도감 거래 허용 보기</button><button class="btn ghost" id="demoBm">$BMATE +50,000</button><button class="btn ghost" id="demoResv">예약 +1,000</button><button class="btn ghost" id="demoAct">활동 점수 +20</button><button class="btn ghost" id="demoS3">수송선 3연속</button><button class="btn ghost" id="demoS4">수송선 4연속</button><button class="btn ghost" id="demoReset">초기화</button></div></div>
 </section>
 
 <section class="screen" id="s-shop" hidden style="display:none"><b id="shopPts"></b><div id="shopList"></div></section>
 
+
+<section class="screen" id="s-adv" hidden></section>
 
 <section class="screen" id="s-office" hidden>
 <div class="sec">My Office</div>
@@ -224,19 +227,48 @@ function starsPay(o,cb){
    .catch(function(){toast('결제 서버에 연결하지 못했습니다')});
  }else{toast('시뮬레이션: '+fmt(n)+' ★ 결제 (서버 미연결)');cb()}
 }
-var ADS=BM_CFG.ads||[{who:'광고 자리',txt:'광고주와 1:1 그룹에서 광고 문구를 함께 만들고 그룹 링크를 연결합니다. 광고 문의를 받고 있습니다.',url:''}];
+var SEATS=12;
+var ADVS=BM_CFG.advertisers||[
+ {n:'샘플 광고주 A',txt:'샘플 광고 문구입니다. 실제 광고주가 정해지면 바뀝니다.',url:'https://t.me/adv_a_example',shop:[{n:'10% 할인 쿠폰',c:300},{n:'무료 샘플 1개',c:150}]},
+ {n:'샘플 광고주 B',txt:'샘플 광고 문구입니다.',url:'https://t.me/adv_b_example',shop:[{n:'이벤트 참가권',c:200}]},
+ {n:'샘플 광고주 C',txt:'샘플 광고 문구입니다.',url:'https://t.me/adv_c_example',shop:[{n:'배송비 무료 쿠폰',c:100},{n:'기획전 1회 이용권',c:500}]}];
+while(ADVS.length<SEATS)ADVS.push(null);
+function advSeat(){return Math.floor(Date.now()/((BM_CFG.adSlotMin||60)*60000))%SEATS}
+function advPts(i){return (S.advPts&&S.advPts[i])||0}
+function renderAdv(){
+ var el=$('s-adv');if(!el)return;S.advPts=S.advPts||{};S.ledger=S.ledger||[];
+ var cur=advSeat(),tot=0;for(var i in S.advPts)tot+=S.advPts[i];
+ var h='<div class="sec"><span>광고주 포인트샵</span><button class="btn ghost" id="advBack" style="padding:4px 12px">← 이야기</button></div>';
+ h+='<div class="card"><div class="row2"><span>내 포인트</span><b style="color:var(--amber)">'+fmt(S.pts)+'</b></div><div class="row2"><span>광고주 그룹에서 쓴 포인트</span><b>'+fmt(tot)+'</b></div><p style="color:var(--mute);font-size:12px;margin:6px 0 0">사용 내역은 본사가 한 곳에서 집계합니다. 우리 그룹과 광고주 그룹을 모두 이용할 수 있습니다. 지금 화면의 집계는 시뮬레이션이며 실제 집계에는 서버가 필요합니다.</p></div>';
+ h+='<div class="sec"><span>광고주 순위 (포인트 사용 기준)</span><span class="sample">시즌 1 · '+SEATS+'곳</span></div>';
+ var order=ADVS.map(function(a,i){return {a:a,i:i}}).sort(function(x,y){if(!x.a!==!y.a)return x.a?-1:1;return advPts(y.i)-advPts(x.i)||x.i-y.i});
+ order.forEach(function(o,r){
+  var a=o.a,i=o.i;
+  if(!a){h+='<div class="card" style="opacity:.55"><div class="row2"><span>'+(r+1)+'. 계약 대기</span><b>'+(i+1)+'번 자리</b></div></div>';return}
+  var open=S.advSel===i;
+  h+='<div class="card"><div class="row2"><span><b>'+(r+1)+'. '+a.n+'</b>'+(i===cur?' <span class="pill ok">지금 노출 중</span>':'')+'</span><b>'+fmt(advPts(i))+' pt</b></div><p style="color:var(--mute);font-size:12.5px;margin:4px 0 8px">'+a.txt+'</p><button class="btn'+(open?'':' fill')+'" data-advsel="'+i+'" style="width:100%">'+(open?'접기':'입장 · 상점 보기')+'</button>';
+  if(open){
+   h+='<a class="btn ghost" href="'+a.url+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin:8px 0">광고주 그룹 입장</a>';
+   a.shop.forEach(function(it,k){h+='<div class="row2" style="align-items:center"><span>'+it.n+'</span><button class="btn fill" data-spend="'+i+':'+k+'"'+(S.pts<it.c?' disabled':'')+' style="padding:4px 12px">'+fmt(it.c)+' pt</button></div>'});
+  }
+  h+='</div>';
+ });
+ h+='<div class="sec"><span>내 사용 내역</span></div><div class="card">'+(S.ledger.length?S.ledger.slice(0,10).map(function(l){return '<div class="row2"><span>'+ADVS[l.adv].n+' · '+l.n+'</span><b>-'+fmt(l.c)+' pt</b></div>'}).join(''):'<p style="color:var(--mute);font-size:12.5px;margin:0">아직 사용한 내역이 없습니다.</p>')+'</div>';
+ el.innerHTML=h;
+}
+function renderAds(){}
 function jStep(){var n=0;for(var i=0;i<5;i++){var o=S.own[FISH[i].id];if(o==='sbt'||o==='nft')n++;else break}return n}
 function renderJourney(){
  var el=$('journey');if(!el)return;
- var k=jStep(),slot=Math.floor(Date.now()/((BM_CFG.adSlotMin||60)*60000)),ad=ADS[slot%ADS.length];
+ var k=jStep(),sn=advSeat(),ad=ADVS[sn]?{who:ADVS[sn].n,txt:ADVS[sn].txt}:{who:'광고 자리 '+(sn+1)+'번',txt:'광고주 계약을 기다리고 있습니다. 광고주는 1:1 그룹에서 문구를 함께 만들고 그룹 링크를 연결합니다.'};
  var h='<h3>아쿠아 여정 <span class="pill ok">'+k+' / 5종</span></h3><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0">';
  FISH.forEach(function(f,i){h+='<div style="text-align:center;font-size:11px;color:'+(i<k?'var(--fg)':'var(--mute)')+';opacity:'+(i<k?1:.5)+'"><svg viewBox="0 0 64 64" width="38" height="38"><use href="#'+f.sym+'"/></svg><div>'+f.name+'</div></div>'});
  h+='</div>';
  var adBox='<div style="border:1px dashed var(--line);border-radius:12px;padding:10px;margin:8px 0;font-size:12.5px"><span style="font-size:11px;color:var(--mute)">수송선 광고</span><br><b>'+ad.who+'</b><br>'+ad.txt+'</div>';
  if(k<5){
   var f=FISH[k],need=f.cost;
-  if(S.pts>=need){h+='<div style="display:flex;gap:10px;align-items:center"><span style="width:56px;flex:none">'+sv(5)+'</span><div><b>수송선이 도착했습니다</b><div style="font-size:12.5px;color:var(--mute)">'+f.name+'을(를) 받을 수 있습니다</div></div></div>'+adBox+'<button class="btn fill" data-jget="1" style="width:100%">'+f.name+' 획득</button>'}
-  else{h+='<p style="color:var(--mute);font-size:13px;margin:4px 0">다음 수송선은 '+fmt(need)+' 포인트에 도착합니다 · 남은 '+fmt(need-S.pts)+' pt ('+f.name+')</p><div class="meter"><i style="width:'+Math.min(100,S.pts/need*100)+'%"></i></div>'}
+  var tot=S.pts+(S.spent||0);if(tot>=need){h+='<div style="display:flex;gap:10px;align-items:center"><span style="width:56px;flex:none">'+sv(5)+'</span><div><b>수송선이 도착했습니다</b><div style="font-size:12.5px;color:var(--mute)">'+f.name+'을(를) 받을 수 있습니다</div></div></div>'+adBox+'<button class="btn fill" data-jget="1" style="width:100%">'+f.name+' 획득</button>'}
+  else{h+='<p style="color:var(--mute);font-size:13px;margin:4px 0">다음 수송선은 '+fmt(need)+' 포인트에 도착합니다 · 남은 '+fmt(need-tot)+' pt ('+f.name+')</p><div class="meter"><i style="width:'+Math.min(100,tot/need*100)+'%"></i></div>'}
  }else{
   h+='<div style="display:flex;gap:10px;align-items:center"><span style="width:56px;flex:none">'+sv(5)+'</span><div><b>5종을 모두 모았습니다</b><div style="font-size:12.5px;color:var(--mute)">수송선이 텔레그램 그룹 초대 링크를 싣고 왔습니다</div></div></div>'+adBox+'<a class="btn fill" href="'+GROUP_URL+'" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">텔레그램 그룹 입장</a><p style="color:var(--mute);font-size:12px;margin:6px 0 0">그룹 안에서는 모은 포인트로 상점 상품을 살 수 있습니다. 상품은 그룹이 열리면 안내합니다.</p>';
  }
@@ -919,9 +951,9 @@ function settle(res){
 
 /* ---------- events ---------- */
 function tab(t){
- ['home','rank','nft','office'].forEach(function(k){$('s-'+k).hidden=k!==t});
+ ['home','rank','nft','adv','office'].forEach(function(k){$('s-'+k).hidden=k!==t});
  document.querySelectorAll('nav button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});
- if(t==='nft')renderNft();if(t==='rank')renderRank();if(t==='office'){renderOffice();renderMusic()}
+ if(t==='nft')renderNft();if(t==='adv')renderAdv();if(t==='rank')renderRank();if(t==='office'){renderOffice();renderMusic()}
  window.scrollTo(0,0);
 }
 function nm(id){return FISH.filter(function(x){return x.id===id})[0].name}
@@ -949,10 +981,17 @@ document.querySelector('nav').addEventListener('click',function(e){var b=e.targe
 $('goOffice').addEventListener('click',function(){tab('office')});
 $('spin').addEventListener('click',function(){spin()});
 $('lockGo').addEventListener('click',function(){var j=$('journey');if(j)j.scrollIntoView({behavior:'smooth',block:'center'})});
-$('journey').addEventListener('click',function(e){if(!e.target.closest('[data-jget]'))return;var k=jStep();if(k>4)return;var f=FISH[k];if(S.pts<f.cost)return;S.own[f.id]='sbt';refreshAll();toast(f.name+' 획득 · '+(k+1)+'/5종'+(k===0?' · 아쿠아 이야기 개방':''))});
+$('journey').addEventListener('click',function(e){if(!e.target.closest('[data-jget]'))return;var k=jStep();if(k>4)return;var f=FISH[k];if(S.pts+(S.spent||0)<f.cost)return;S.own[f.id]='sbt';refreshAll();toast(f.name+' 획득 · '+(k+1)+'/5종'+(k===0?' · 아쿠아 이야기 개방':''))});
 $('jpClose').addEventListener('click',function(){$('jp').hidden=true;if(S.jpShip){callShip(8,false,splitVals(S.jpShip,8));S.jpShip=0}});
 $('nftList').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.tide!==undefined){buyTide(+b.dataset.tide);return}if(b.dataset.ver)verify(b.dataset.ver);else if(b.dataset.unv)unverify(b.dataset.unv)});
 $('goOffice2').addEventListener('click',function(){tab('office')});
+$('goAdv').addEventListener('click',function(){tab('adv')});
+$('s-adv').addEventListener('click',function(e){
+ if(e.target.closest('#advBack')){tab('home');return}
+ var sel=e.target.closest('[data-advsel]');if(sel){var i=+sel.dataset.advsel;S.advSel=S.advSel===i?-1:i;renderAdv();return}
+ var sp=e.target.closest('[data-spend]');if(sp){var q=sp.dataset.spend.split(':'),ai=+q[0],it=ADVS[ai].shop[+q[1]];if(S.pts<it.c){toast('포인트가 부족합니다');return}
+  S.pts-=it.c;S.spent=(S.spent||0)+it.c;S.advPts=S.advPts||{};S.advPts[ai]=(S.advPts[ai]||0)+it.c;S.ledger=S.ledger||[];S.ledger.unshift({adv:ai,n:it.n,c:it.c});refreshAll();renderAdv();toast(it.n+' 사용 · '+fmt(it.c)+' pt')}
+});
 $('shopList').addEventListener('click',function(e){
  var td=e.target.closest('[data-tide]');if(td){buyTide(+td.dataset.tide);return}
  var m=e.target.closest('[data-mint]'),st=e.target.closest('[data-stars]');
@@ -984,7 +1023,7 @@ $('demoFull').addEventListener('click',function(){
 });
 $('demoShip').addEventListener('click',function(){tab('home');if(!callShip(3,true,null))toast('수송선이 이미 항해 중입니다')});
 $('autoCard').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.day!==undefined){var dd=+b.dataset.day,ix=S.autoDays.indexOf(dd),n=autoN();if(ix>=0)S.autoDays.splice(ix,1);else if(S.autoDays.length<n)S.autoDays.push(dd);else if(n===1)S.autoDays=[dd];else{toast('주 '+n+'일까지 고를 수 있습니다. 하나를 빼고 고르세요');return}renderTop();return}
- if(b.id==='autoBtn'){if(!canAuto())return;S.auto=!S.auto;renderTop();toast(S.auto?(autoOk()?'자동 실행을 켰습니다':'자동 실행을 켰습니다. 오늘은 선택한 요일이 아니라 대기합니다'):'자동 실행을 껐습니다')}else if(b.id==='autoShop'){tab('shop')}});
+ if(b.id==='autoBtn'){if(!canAuto())return;S.auto=!S.auto;renderTop();toast(S.auto?(autoOk()?'자동 실행을 켰습니다':'자동 실행을 켰습니다. 오늘은 선택한 요일이 아니라 대기합니다'):'자동 실행을 껐습니다')}else if(b.id==='autoShop'){tab('nft')}});
 function playTrack(id){var prev=S.track,t=trk(id);if(!t)return;S.track=id;if(window.BMA)BMA.play(t,function(){toast('음원 파일('+t.src+')이 아직 없습니다');S.track=prev;if(trk(prev))BMA.play(trk(prev));renderMusic()});renderMusic()}
 $('musicCard').addEventListener('click',function(e){
  var b=e.target.closest('button');if(!b)return;var d=b.dataset;
