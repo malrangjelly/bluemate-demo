@@ -119,7 +119,7 @@ html,body{overscroll-behavior:none}
 </aside>
 
 <div class="app" id="app">
-<div style="position:absolute;top:2px;left:14px;font-size:10px;opacity:.55;z-index:5">v11.4</div>
+<div style="position:absolute;top:2px;left:14px;font-size:10px;opacity:.55;z-index:5">v11.5</div>
 <div data-lang-slot style="display:flex;justify-content:flex-end;padding:2px 14px 0"></div>
 <header class="top">
 <div class="avatar"><svg width="28" height="28"><use href="#f-lurer"/></svg></div>
@@ -139,12 +139,12 @@ html,body{overscroll-behavior:none}
 </div>
 <div class="card" id="journey" style="margin:10px 0 0"></div>
 <div class="card" id="autoCard" style="margin:10px 0 0"></div>
+<button class="btn fill" id="goAdv" style="width:100%;margin-top:10px;padding:14px">광고주 포인트샵 · 순위 보기</button>
 <div class="result" id="result" aria-live="polite">같은 심해어로 가로 4칸 또는 세로 3칸을 맞추면 포인트가 적립됩니다.</div>
 <div class="sec"><span>지급 비율 공개 (현재 등급 기준)</span><span class="sample">샘플</span></div>
 <div class="card"><table id="odds"></table><div class="row2" style="margin-top:6px"><span>줄당 완성 확률 (행 · 열)</span><b id="hit"></b></div><div class="row2"><span>가로·세로 동시 완성</span><b>합계 ×2</b></div><div class="row2"><span>12칸 모두 일치 (올클리어)</span><b>×1,000 = +10,000 pt · <span id="full"></span></b></div></div>
 <div class="sec"><span>수송선 잭팟 (활동 가중)</span><span class="sample">제안</span></div>
 <div class="card" id="jpCard"></div>
-<button class="btn fill" id="goAdv" style="width:100%;margin-top:12px;padding:14px">광고주 포인트샵 · 순위 보기</button>
 </section>
 
 <section class="screen" id="s-rank" hidden>
@@ -156,7 +156,7 @@ html,body{overscroll-behavior:none}
 
 <section class="screen" id="s-nft" hidden>
 <div class="sec"><span>보유 종 인증 · 혜택</span><span class="sample" id="nftProg"></span></div>
-<div class="card"><h3>보유 종 · 혜택 <span style="font-size:10px;color:var(--mute);font-weight:400">v11.4</span></h3><p style="color:var(--mute);font-size:13px;margin:6px 0 10px">수송선에서 받은 종과 조수 발행으로 산 NFT가 여기에 나타납니다. 지갑에 NFT가 있다면 인증할 수 있습니다.</p><button class="btn" id="goOffice2">지갑 연결</button></div>
+<div class="card"><h3>보유 종 · 혜택 <span style="font-size:10px;color:var(--mute);font-weight:400">v11.5</span></h3><p style="color:var(--mute);font-size:13px;margin:6px 0 10px">수송선에서 받은 종과 조수 발행으로 산 NFT가 여기에 나타납니다. 지갑에 NFT가 있다면 인증할 수 있습니다.</p><button class="btn" id="goOffice2">지갑 연결</button></div>
 <div id="nftList"></div>
 <div class="card" style="display:none"><h3>시연 도구 <span class="sample">샘플</span></h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="demoWallet">지갑에 5종 입고</button><button class="btn ghost" id="demoAll">5종 즉시 인증</button><button class="btn ghost" id="demoFull">올클리어 연출</button><button class="btn ghost" id="demoPts">포인트 +3,000</button><button class="btn ghost" id="demoShip">수송선 호출</button><button class="btn ghost" id="demoTrd">도감 거래 허용 보기</button><button class="btn ghost" id="demoBm">$BMATE +50,000</button><button class="btn ghost" id="demoResv">예약 +1,000</button><button class="btn ghost" id="demoAct">활동 점수 +20</button><button class="btn ghost" id="demoS3">수송선 3연속</button><button class="btn ghost" id="demoS4">수송선 4연속</button><button class="btn ghost" id="demoReset">초기화</button></div></div>
 </section>
